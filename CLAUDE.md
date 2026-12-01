@@ -1,5 +1,7 @@
 # Mellanrum
 
+Shared agent rules for this repo are imported here: @AGENTS.md
+
 Anna Höglund's one-page site for psychotherapy, supervision and training in Stockholm. It is a fixed-price job: 4 000 kr (excluding VAT), lowered from 4 999 on 2026-10-26. The booking button is included. At delivery, the repo moves to Anna's GitHub (AnnaHoglund12).
 
 ## Stack
