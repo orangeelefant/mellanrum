@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Integritet (2026-12-02): stycket om Umami säger nu vad som faktiskt räknas (sidor, varifrån besökaren kom, enhet, klick på telefon och e-post, formulärinskick), att Umami körs hos Hetzner i Finland och att rättslig grund är berättigat intresse. Det stod att statistiken bara visar att en sida har besökts.
 - TODO städad: inaktuella statusrader och avslutade punkter borttagna (2026-12-01).
 - Besöksstatistik med Umami (insikt.webraketen.se): kaklös tagg (wr.js, wr-events.js) i Base.astro, integritetssidan berättar om räknaren. Inga kakor sätts fortfarande.
 - Automatisk deploy återställd 2026-11-18 (GitHub Action `.github/workflows/deploy.yml` → Cloudflare Pages) och repot gjort publikt. Workflowen togs bort 2026-11-12 med fel diagnos — hemligheterna fanns kvar; riktiga felet 9–11 nov var GitHub Actions-fakturering: jobben startade aldrig ("recent account payments have failed or your spending limit needs to be increased"). Publikt repo ger gratis Actions-minuter, vilket löste blockeringen. Nya hemligheter satta: `CLOUDFLARE_API_TOKEN` (Pages-token för Annas konto) och `CLOUDFLARE_ACCOUNT_ID`. Verifierat ända ut: Spara i /admin → commit till main → bygge och deploy inom några minuter. Manuell deploy (`npx wrangler@4 pages deploy dist`) fungerar fortfarande som reserv.
