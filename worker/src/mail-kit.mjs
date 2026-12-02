@@ -80,6 +80,10 @@ const VARDEN = {
 };
 const TOM = new Set(['', '-', '–', 'null', 'undefined', 'saknas', 'n/a']);
 const ISO = /^\d{4}-\d{2}-\d{2}(T[\d:.]+Z?)?$/;
+// Id:n, klick-id och referensnummer går igenom tecken för tecken: WROS och Google Ads matchar på dem.
+const MASKINNYCKEL = /^(id|uuid|ref|referens|ordernr|ordernummer|gclid|gbraid|wbraid|fbclid|msclkid|ttclid)$|[_-](id|uuid|ref|nr)$/i;
+const MASKINNYCKEL_CAMEL = /[a-z](Id|Uuid|Ref|Nr)$/;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function etikett(nyckel, egna) {
   const k = nyckel.toLowerCase().replace(/[^a-zåäö0-9]/g, '');
@@ -95,6 +99,7 @@ function varde(nyckel, v) {
   if (Array.isArray(v)) v = v.filter((x) => !TOM.has(String(x).trim().toLowerCase())).join(', ');
   const s = String(v ?? '').trim();
   if (TOM.has(s.toLowerCase())) return null;
+  if (MASKINNYCKEL.test(nyckel) || MASKINNYCKEL_CAMEL.test(nyckel) || UUID.test(s)) return s;
   const k = nyckel.toLowerCase();
   if (ISO.test(s)) return s.length > 10 ? sv.tid(s) : sv.datum(s);
   if (Object.hasOwn(VARDEN, s.toLowerCase())) return VARDEN[s.toLowerCase()];
@@ -102,7 +107,7 @@ function varde(nyckel, v) {
     const m = s.match(/^(under|over|över)?-?(\d+)(?:-(\d+))?$/i);
     if (m) return m[3] ? `${m[2]}–${m[3]} m²` : `${m[1] ? (m[1].toLowerCase() === 'under' ? 'Under ' : 'Över ') : ''}${m[2]} m²`;
   }
-  if (/^[a-z0-9]+(-[a-z0-9]+)+$/.test(s)) { const t = s.replace(/-/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); }
+  if (/^[a-z]+(-[a-z]+)+$/.test(s)) { const t = s.replace(/-/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); }
   return s;
 }
 
