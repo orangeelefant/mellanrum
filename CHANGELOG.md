@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Integritetspolicy (2026-12-02): Umami-stycket säger att statistiken sparas i 24 månader och sedan raderas automatiskt. Ett veckojobb på Umami-servern raderar äldre data.
 - Integritet (2026-12-02): stycket om Umami säger nu vad som faktiskt räknas (sidor, varifrån besökaren kom, enhet, klick på telefon och e-post, formulärinskick), att Umami körs hos Hetzner i Finland och att rättslig grund är berättigat intresse. Det stod att statistiken bara visar att en sida har besökts.
 - TODO städad: inaktuella statusrader och avslutade punkter borttagna (2026-12-01).
 - Besöksstatistik med Umami (insikt.webraketen.se): kaklös tagg (wr.js, wr-events.js) i Base.astro, integritetssidan berättar om räknaren. Inga kakor sätts fortfarande.
