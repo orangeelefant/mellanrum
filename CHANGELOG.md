@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- 2026-12-16 Beroenden: astro 7.5.2 (från 7.4.7) inom samma intervall, och npm audit fix tar bort semver-fyndet. Fyra måttliga css-what-fynd finns kvar i svgo inuti astro, bara vid bygget. Alla tio byggda filer är oförändrade.
 - Favicon (2026-12-03): favicon.ico (16/32/48) och apple-touch-icon.png (180×180) gjorda ur favicon.svg, länkade i Base.astro. /favicon.ico gav 404 förut.
 - Mejlkitet (2026-12-03): `worker/src/mail-kit.mjs` skriver inte längre om id:n, referenser och UUID:er; bara ordslugs som `a-b-c` blir "A b c". Test: worker/test/mail-kit.test.mjs (`npm test`). Gäller först när Workern deployas om.
 - Integritetspolicy (2026-12-02): Umami-stycket säger att statistiken sparas i 24 månader och sedan raderas automatiskt. Ett veckojobb på Umami-servern raderar äldre data.
