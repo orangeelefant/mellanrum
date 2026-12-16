@@ -1,6 +1,3 @@
-// Receives the contact form as a plain HTML POST, checks Turnstile, e-mails Anna and redirects the visitor.
-// The message only lives in memory for the duration of the request: no storage, no logging of content.
-
 import { agarnotis } from './mail-kit.mjs';
 import TEMA from './mail-theme.mjs';
 
@@ -33,7 +30,6 @@ export default {
       return Response.redirect(`${back}/?fel=uppgifter#kontakt`, 303);
     }
 
-    // Ett nätverksfel eller ett svar som inte är JSON ger sidans felbesked i stället för Cloudflares felsida.
     let verify;
     try {
       verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
@@ -49,7 +45,6 @@ export default {
     }
     if (!verify.success) return Response.redirect(`${back}/?fel=kontroll#kontakt`, 303);
 
-    // Inget kvitto till besökaren: ett kvitto i inkorgen kan avslöja att personen sökt psykoterapi.
     const notis = agarnotis({ tema: TEMA, lead: { namn: name, epost: email, meddelande: message, sida: site } });
     try {
       await env.EMAIL.send({

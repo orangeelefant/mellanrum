@@ -1,5 +1,3 @@
-# Sveltia CMS: Anna edits src/data/site.json and the portrait folder. Each save is a commit to main,
-# which triggers the GitHub Action that builds and deploys to Cloudflare Pages.
 backend:
   name: github
   repo: orangeelefant/mellanrum

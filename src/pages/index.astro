@@ -7,7 +7,6 @@ import { CONTACT_ENDPOINT, TURNSTILE_SITEKEY } from '../config';
 
 const { hero, booking, services, about, testimonials, pricing, contact } = site;
 
-// The CMS stores the image path as text; resolve it to the bundled asset by file name.
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/bilder/*.{jpg,jpeg,png,webp}', { eager: true });
 const portrait = Object.entries(images).find(([path]) => path.split('/').pop() === about.image.split('/').pop())?.[1].default;
 
@@ -121,7 +120,6 @@ const schema = {
     </div>
   </div></section>
   <script is:inline>
-    // Turnstile is ~760 KiB, so it loads only when the contact form comes near the viewport.
     const loadTurnstile = () => {
       const s = document.createElement('script');
       s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
@@ -139,7 +137,6 @@ const schema = {
     }
   </script>
   <script is:inline>
-    // The Worker redirects back with ?fel=<reason> when a message could not be sent.
     const reasons = {
       uppgifter: 'Fyll i namn, e-post och meddelande.',
       kontroll: 'Kontrollen mot skräppost gick inte igenom. Försök igen.',
@@ -152,8 +149,6 @@ const schema = {
     };
     const reason = reasons[new URLSearchParams(location.search).get('fel')];
     if (reason) showReason(reason);
-    // Utan Turnstile-svar skulle Workern skicka tillbaka till en tom sida och texten vore borta.
-    // Formuläret skickas därför först när kontrollen är klar.
     document.querySelector('#kontakt form').addEventListener('submit', (e) => {
       if (!e.target.querySelector('[name="cf-turnstile-response"]')?.value) {
         e.preventDefault();

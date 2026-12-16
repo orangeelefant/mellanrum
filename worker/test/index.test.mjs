@@ -1,4 +1,3 @@
-// node --test worker/test: Workern utan nätverk. Turnstiles svar styrs av stubben.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index.js';
@@ -48,4 +47,27 @@ test('mejlet byggs med mejlkitet: ämne, html, text, reply-to och inga kopior', 
   assert.equal(m.bcc, undefined);
   assert.equal(m.cc, undefined);
   assert.equal(sent.length, 1);
+});
+
+test('only Anna gets a mail: no receipt goes to the visitor', async () => {
+  sent.length = 0;
+  globalThis.fetch = async () => Response.json({ success: true });
+  await worker.fetch(post(), env);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to, 'anna.b.hoglund@gmail.com');
+  assert.ok(!JSON.stringify([sent[0].to, sent[0].cc, sent[0].bcc]).includes('a@example.se'));
+});
+
+test('a failed send logs no name, address or message', async () => {
+  globalThis.fetch = async () => Response.json({ success: true });
+  const logged = [];
+  const orig = { log: console.log, error: console.error, warn: console.warn };
+  for (const k of Object.keys(orig)) console[k] = (...a) => logged.push(a.map(String).join(' '));
+  try {
+    const res = await worker.fetch(post(), { ...env, EMAIL: { send: async () => { throw Object.assign(new Error('Hej Anna a@example.se'), { code: 'E_SEND' }); } } });
+    assert.match(res.headers.get('location'), /\?fel=skicka#kontakt$/);
+  } finally {
+    Object.assign(console, orig);
+  }
+  for (const line of logged) assert.doesNotMatch(line, /Anna|a@example\.se|Hej/);
 });
