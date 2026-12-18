@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- 2026-12-18 Alla kvarvarande kommentarer i JS, TS och Astro är borttagna, också delade filer från webraketen-starter-1 och kommentarer i slutet av en rad. Den borttagna texten står ordagrant i `docs/data-provenance.md`. Bygget ger samma HTML och JS före och efter.
 - 2026-12-16 Kommentarer borttagna ur egen kod (16 rader); mejlkitet och mejltemat är synkade filer och står kvar. Källor och beslut står ordagrant i docs/data-provenance.md. Två nya Worker-tester: bara Anna får mejl, inget kvitto går till besökaren, och ett misslyckat utskick loggar inget namn, ingen adress och inget meddelande.
 - 2026-12-16 Beroenden: astro 7.5.2 (från 7.4.7) inom samma intervall, och npm audit fix tar bort semver-fyndet. Fyra måttliga css-what-fynd finns kvar i svgo inuti astro, bara vid bygget. Alla tio byggda filer är oförändrade.
 - Favicon (2026-12-03): favicon.ico (16/32/48) och apple-touch-icon.png (180×180) gjorda ur favicon.svg, länkade i Base.astro. /favicon.ico gav 404 förut.

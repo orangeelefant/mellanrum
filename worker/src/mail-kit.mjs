@@ -1,12 +1,5 @@
-// Webraketens mejlkit. Källa: webraketen-starter-1. Synkas till alla sajter; ändra bara här.
-// Varje mall returnerar { subject, preheader, html, text, replyTo, headers }.
-// Inga beroenden. Inga kopior (bcc/cc) till Webraketen: beslut 2026-11-09.
-
 export const SVARSTID = 'inom en arbetsdag';
 
-// ---------- Tema ----------
-// Tema byggs ur sajtens DESIGN.md och ligger i netlify/functions/_mail-theme.mjs (export default { ... }).
-// logo/logoDark: { src (absolut PNG-url), width, height }. logoDark visas i mörkt läge där klienten stöder det.
 const BAS = {
   name: 'Webraketen', brand: '#2b50ff', ink: '#141414', muted: '#5f5f5a', bg: '#f4f4f2',
   surface: '#ffffff', line: '#e3e3df', fontBody: 'Arial, Helvetica, sans-serif',
@@ -26,8 +19,6 @@ function lum(c) { return hex(c).map((v) => { v /= 255; return v <= 0.03928 ? v /
 export function kontrast(a, b) { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); }
 function blanda(a, b, t) { const [p, q] = [hex(a), hex(b)]; return '#' + p.map((v, i) => Math.round(v + (q[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
 
-// ---------- Språk ----------
-// Svenska är standard. lang: 'en' används av makeeuropesafeagain, uaehandbook och webrocket-ae.
 const ORD = {
   sv: { svarstid: SVARSTID_SV(), tack: 'Tack', tackFor: (v) => `Tack för din ${v}`, fatt: (v, om) => `Vi har fått din ${v}${om}`, svarar: 'och svarar', sa: 'Så går det till', skickade: 'Det här skickade du', andra: 'Vill du ändra något? Svara på det här mejlet', ring: 'eller ring', varfor: (v, w) => `Du får mejlet för att du skickade en ${v} på ${w}`, arende: 'ärende', steg: (tel) => ['Vi läser igenom det du skickat.', tel ? `Vi svarar på mejl eller ringer från ${tel}.` : 'Vi svarar på mejl.', 'Behöver vi veta mer frågar vi i svaret.'], svarPre: (x) => `Du får svar ${x}.`, ordfragor: 'Frågor om ordern? Svara på det här mejlet.', st: 'st', summa: 'Summa', frakt: 'Frakt', rabatt: 'Rabatt', att: 'Att betala', moms: 'Varav moms', leverans: 'Leverans', giltig: 'giltig till', Giltig: 'Giltig till', for: 'för', kopiera: 'Fungerar inte knappen? Kopiera länken:', avreg: (u, c) => `Vill du inte få fler mejl från oss? <a href="${u}" style="color:${c}">Avregistrera dig</a> så slutar vi.`, avregText: 'Avregistrera dig', org: 'Org.nr' },
   en: { svarstid: 'within one working day', tack: 'Thank you', tackFor: (v) => `Thank you for your ${v}`, fatt: (v, om) => `We have received your ${v}${om}`, svarar: 'and will reply', sa: 'What happens next', skickade: 'What you sent', andra: 'Want to change something? Reply to this email', ring: 'or call', varfor: (v, w) => `You get this email because you sent a ${v} on ${w}`, arende: 'reference', steg: (tel) => ['We read what you sent.', tel ? `We reply by email or call from ${tel}.` : 'We reply by email.', 'If we need more details, we ask in the reply.'], svarPre: (x) => `You will hear from us ${x}.`, ordfragor: 'Questions about your order? Reply to this email.', st: 'pcs', summa: 'Subtotal', frakt: 'Shipping', rabatt: 'Discount', att: 'Total', moms: 'Incl. VAT', leverans: 'Delivery', giltig: 'valid until', Giltig: 'Valid until', for: 'for', kopiera: 'Button not working? Copy the link:', avreg: (u, c) => `Don't want more emails from us? <a href="${u}" style="color:${c}">Unsubscribe</a> and we stop.`, avregText: 'Unsubscribe', org: 'Company no.' },
@@ -35,14 +26,12 @@ const ORD = {
 function SVARSTID_SV() { return 'inom en arbetsdag'; }
 const L = (t) => ORD[t.lang] || ORD.sv;
 const LOC = (t) => (t.lang === 'en' ? 'en-GB' : 'sv-SE');
-// Belopp i temats valuta. SEK skrivs "1 057 kr", andra valutor med Intl (t.ex. €29.00).
 export function pengar(t, n) {
   if (!t.valuta || t.valuta === 'SEK') return sv.kr(n);
   return new Intl.NumberFormat(LOC(t), { style: 'currency', currency: t.valuta }).format(n);
 }
 const datumL = (t, d) => (t.lang === 'en' ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Stockholm' }).format(new Date(d)) : sv.datum(d));
 
-// ---------- Svensk formatering ----------
 const TZ = 'Europe/Stockholm';
 export const sv = {
   datum: (d) => new Intl.DateTimeFormat('sv-SE', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ }).format(new Date(d)).replace('.', ''),
@@ -62,7 +51,6 @@ export const sv = {
   },
 };
 
-// ---------- Fält: etiketter, värden, filter ----------
 const DOLJ = /^(cf-turnstile|turnstile|g-recaptcha|h-captcha|token|bot-field|honeypot|website_url|form-name|form_name|steg|step|source|kalla|källa|utm_|gclid|fbclid|msclkid|referrer|consent|samtycke|gdpr|_)/i;
 export const ETIKETTER = {
   namn: 'Namn', name: 'Namn', fornamn: 'Förnamn', efternamn: 'Efternamn', telefon: 'Telefon', phone: 'Telefon', tel: 'Telefon',
@@ -80,14 +68,12 @@ const VARDEN = {
 };
 const TOM = new Set(['', '-', '–', 'null', 'undefined', 'saknas', 'n/a']);
 const ISO = /^\d{4}-\d{2}-\d{2}(T[\d:.]+Z?)?$/;
-// Id:n, klick-id och referensnummer går igenom tecken för tecken: WROS och Google Ads matchar på dem.
 const MASKINNYCKEL = /^(id|uuid|ref|referens|ordernr|ordernummer|gclid|gbraid|wbraid|fbclid|msclkid|ttclid)$|[_-](id|uuid|ref|nr)$/i;
 const MASKINNYCKEL_CAMEL = /[a-z](Id|Uuid|Ref|Nr)$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function etikett(nyckel, egna) {
   const k = nyckel.toLowerCase().replace(/[^a-zåäö0-9]/g, '');
-  // Object.hasOwn: ett formulärfält som heter constructor eller toString får aldrig Object-prototypens funktion.
   if (egna && Object.hasOwn(egna, nyckel)) return egna[nyckel];
   if (Object.hasOwn(ETIKETTER, k)) return ETIKETTER[k];
   console.warn(`[mail-kit] okänd fältnyckel "${nyckel}", lägg till en etikett`);
@@ -111,7 +97,6 @@ function varde(nyckel, v) {
   return s;
 }
 
-// falt: objekt i formulärets ordning. Returnerar [{ etikett, varde, href? }] utan tomma och tekniska rader.
 export function rader(falt = {}, egna = {}) {
   const ut = [];
   for (const [k, v] of Object.entries(falt)) {
@@ -126,7 +111,6 @@ export function rader(falt = {}, egna = {}) {
   return ut;
 }
 
-// ---------- HTML-byggstenar ----------
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const nl2br = (s) => esc(s).replace(/\r?\n/g, '<br>');
 
@@ -186,15 +170,9 @@ function kontaktFot(t, varfor) {
   return `${bitar.join(' · ')}${t.orgnr ? `<br>${L(t).org} ${esc(t.orgnr)}` : ''}${varfor ? `<br>${esc(varfor)}` : ''}`;
 }
 
-// Textversion byggd ur samma modell som html.
 const textRader = (lista) => lista.map((r) => `${r.etikett}: ${String(r.varde).replace(/\n/g, '\n  ')}`).join('\n');
 function textFot(t) { const tel = sv.telefon(t.phone); return ['--', t.name, tel?.vis, t.email, t.web].filter(Boolean).join('\n'); }
 
-// ---------- 1. Ägarnotis: ny förfrågan, beställning eller lead till företaget ----------
-// lead: { namn, telefon, epost, tjanst, meddelande, falt:{övriga fält i formulärets ordning}, sida, tid, ref, requestId }
-// WROS läser notisen (packages/core/src/lib/leads/parse-resend.ts): ämnet börjar med "Ny förfrågan" eller
-// "Ny lead", raden "Request-ID: lead_…" finns i texten, Namn/Telefon/E-post/Tjänst är tabellrader och
-// meddelandet ligger i ett pre-wrap-block. Ändra inte de delarna utan att ändra parsern.
 export function agarnotis({ tema: tm, lead, etiketter = {}, rubrik = 'Ny förfrågan' }) {
   const t = tema(tm);
   const tel = sv.telefon(lead.telefon);
@@ -214,10 +192,6 @@ export function agarnotis({ tema: tm, lead, etiketter = {}, rubrik = 'Ny förfr�
   return { subject, preheader, html: skal(t, { subject, preheader, innehall, fot }), text, replyTo: lead.epost || undefined, headers: {} };
 }
 
-// ---------- 2. Bekräftelse till den som skickade ----------
-// kund: { namn, epost }, sammanfattning: { fält som visas }, tjanst, ref, steg: [valfria egna steg]
-// lofte: eget löfte för en leverans eller ett beslut ("Du får analysen inom 24 timmar."). Utan lofte lovas svar inom en arbetsdag.
-// stycken: fria stycken efter stegen, t.ex. villkor.
 export function bekraftelse({ tema: tm, kund, tjanst, vad, sammanfattning = {}, ref, steg, etiketter = {}, knappar: lankar = [], lofte, stycken = [] }) {
   const t = tema(tm);
   const o = L(t);
@@ -246,9 +220,6 @@ export function bekraftelse({ tema: tm, kund, tjanst, vad, sammanfattning = {}, 
   return { subject, preheader, html: skal(t, { subject, preheader, innehall, fot }), text, replyTo: t.email || undefined, headers: {} };
 }
 
-// ---------- 3. Order, offert, signerad offert, korrektur, status ----------
-// typ: 'order' | 'offert' | 'signerad' | 'korrektur' | 'status'. rader: [{ text, detalj, antal, apris }]. summa: { moms, rut, frakt, rabatt }
-// typ 'status' (trycks, skickad, publicerat, avvisat): rubrik och info krävs, rader valfria, knapp t.ex. spårning.
 export function order({ tema: tm, typ = 'order', ref, kund = {}, rader: poster = [], summa = {}, knapp, giltigTill, leverans, info, rubrik }) {
   const t = tema(tm);
   const o = L(t);
@@ -287,8 +258,6 @@ export function order({ tema: tm, typ = 'order', ref, kund = {}, rader: poster =
   return { subject, preheader, html: skal(t, { subject, preheader, innehall, fot }), text, replyTo: t.email || undefined, headers: {}, attBetala: att };
 }
 
-// ---------- 4. Rapport (månad, dag, morgon, kampanj) ----------
-// nyckeltal: [{ etikett, varde, forra, enhet:'st'|'kr'|'%', battreNar:'upp'|'ned' }]. sektioner: [{ rubrik, rader:[{etikett,varde}] , punkter:[] }]
 export function rapport({ tema: tm, titel, period, sammanfattning, nyckeltal = [], sektioner = [], lank, mottagare }) {
   const t = tema(tm);
   const fmt = (v, e) => (e === 'kr' ? sv.kr(v) : e === '%' ? sv.procent(v) : sv.tal(v));
@@ -314,8 +283,6 @@ export function rapport({ tema: tm, titel, period, sammanfattning, nyckeltal = [
   return { subject, preheader, html: skal(t, { subject, preheader, innehall, fot }), text, replyTo: t.email || undefined, headers: {} };
 }
 
-// ---------- 5. Driftlarm (internt) ----------
-// niva: 'akut' | 'varning' | 'info'. Fyra delar: vad, orsak, åtgärd, vad som händer sen.
 export function larm({ tema: tm, niva = 'varning', vad, orsak, atgard, sen, lank, kalla }) {
   const t = tema(tm);
   const farg = { akut: '#b3261e', varning: '#a15c00', info: t.muted }[niva];
@@ -329,9 +296,6 @@ export function larm({ tema: tm, niva = 'varning', vad, orsak, atgard, sen, lank
   return { subject, preheader, html: skal(t, { subject, preheader, innehall, fot }), text, headers: {} };
 }
 
-// ---------- 6. Inloggningslänk och bekräftelselänk ----------
-// bekrafta: { amne, rubrik, text, knapp } gör samma mall till en bekräftelselänk (prenumeration, recension,
-// inbjudan, påminnelser). Utan bekrafta blir det en inloggningslänk.
 export function inloggning({ tema: tm, url, giltigMinuter = 15, epost, bekrafta }) {
   const t = tema(tm);
   const o = L(t);
@@ -348,9 +312,6 @@ export function inloggning({ tema: tm, url, giltigMinuter = 15, epost, bekrafta 
   return { subject, preheader, html: skal(t, { subject, preheader, innehall, fot: kontaktFot(t) }), text, headers: {} };
 }
 
-// ---------- 7. Utskick (första kontakt, uppföljning, pressmeddelande) ----------
-// Enkel och personlig: ingen logga, inget kort. Ämnet får aldrig börja med Sv:, Re: eller Fwd: vid första kontakt.
-// knappar: [{ text, href }] visas som länkar under texten (t.ex. Läs hela, Ja, Nej, Öppna flyttplanen).
 export function utskick({ tema: tm, amne, stycken = [], avsandare, avregUrl, avregMailto, knappar: lankar = [] }) {
   const t = tema(tm);
   if (/^(sv|re|fwd?|vb)\s*:/i.test(amne)) throw new Error(`[mail-kit] utskicksämnet "${amne}" ser ut som ett svar`);
@@ -365,8 +326,6 @@ export function utskick({ tema: tm, amne, stycken = [], avsandare, avregUrl, avr
   return { subject, preheader, html: skal({ ...t, bg: t.surface }, { subject, preheader, innehall, fot, enkel: true }), text, replyTo: t.email || undefined, headers };
 }
 
-// ---------- Skicka via Resend ----------
-// Inga bcc/cc till Webraketen. tracking stängs av per mejl för allt utom utskick.
 export async function skicka({ apiKey, from, to, mejl, tags }) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
