@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - 2026-12-21 Kommentarerna i SQL-, konfigurations-, HTML- och SVG-filer är borttagna. Den borttagna texten står ordagrant i `docs/data-provenance.md`. Varje fil är jämförd före och efter med en parser och ger samma innehåll.
+- 2026-12-21 Beroenden uppdaterade inom sina versionsintervall: astro 7.5.3.
 - 2026-12-18 Alla kvarvarande kommentarer i JS, TS och Astro är borttagna, också delade filer från webraketen-starter-1 och kommentarer i slutet av en rad. Den borttagna texten står ordagrant i `docs/data-provenance.md`. Bygget ger samma HTML och JS före och efter.
 - 2026-12-16 Kommentarer borttagna ur egen kod (16 rader); mejlkitet och mejltemat är synkade filer och står kvar. Källor och beslut står ordagrant i docs/data-provenance.md. Två nya Worker-tester: bara Anna får mejl, inget kvitto går till besökaren, och ett misslyckat utskick loggar inget namn, ingen adress och inget meddelande.
 - 2026-12-16 Beroenden: astro 7.5.2 (från 7.4.7) inom samma intervall, och npm audit fix tar bort semver-fyndet. Fyra måttliga css-what-fynd finns kvar i svgo inuti astro, bara vid bygget. Alla tio byggda filer är oförändrade.
