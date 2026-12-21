@@ -355,3 +355,11 @@ Line 2:
 // logo: absolut PNG på sajtens domän (public/mail/logo.png), 2x täthet. Logon är ett märke utan text.
 ```
 
+Comments removed on 2026-12-21, copied verbatim:
+
+## `worker/wrangler.jsonc`
+
+```
+// Contact form: verifies Turnstile and forwards the message by e-mail. Nothing is stored or logged.
+// Secret: TURNSTILE_SECRET (wrangler secret put TURNSTILE_SECRET)
+```

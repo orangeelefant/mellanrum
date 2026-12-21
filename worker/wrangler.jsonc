@@ -1,5 +1,4 @@
 {
-  // Contact form: verifies Turnstile and forwards the message by e-mail. Nothing is stored or logged.
   "name": "mellanrum-kontakt",
   "main": "src/index.js",
   "compatibility_date": "2026-10-01",
@@ -13,5 +12,4 @@
   "send_email": [
     { "name": "EMAIL", "destination_address": "anna.b.hoglund@gmail.com" }
   ]
-  // Secret: TURNSTILE_SECRET (wrangler secret put TURNSTILE_SECRET)
 }
