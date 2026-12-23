@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- 2026-12-23 "Exkl. moms" är borttaget från alla priser. Anna är inte registrerad för moms. Beloppen är oförändrade.
 - 2026-12-21 Kommentarerna i SQL-, konfigurations-, HTML- och SVG-filer är borttagna. Den borttagna texten står ordagrant i `docs/data-provenance.md`. Varje fil är jämförd före och efter med en parser och ger samma innehåll.
 - 2026-12-21 Beroenden uppdaterade inom sina versionsintervall: astro 7.5.3.
 - 2026-12-18 Alla kvarvarande kommentarer i JS, TS och Astro är borttagna, också delade filer från webraketen-starter-1 och kommentarer i slutet av en rad. Den borttagna texten står ordagrant i `docs/data-provenance.md`. Bygget ger samma HTML och JS före och efter.
